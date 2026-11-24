@@ -213,7 +213,7 @@ export const diffusionModels: ModelItem[] = [
     size: "11.5 GB",
     params: "20.1B",
     quantization: "Q4_K_S",
-    use: "16 MP, edición, texto",
+    use: "Realismo, rapidez, 16MP",
     url: "https://huggingface.co/unsloth/MiniMax-H3-Image-GGUF",
   },
   {
@@ -221,7 +221,7 @@ export const diffusionModels: ModelItem[] = [
     size: "3.2 GB",
     params: "5.1B",
     quantization: "Q4_K_M",
-    use: "Texto, layout JSON",
+    use: "Realismo",
     url: "https://huggingface.co/unsloth/MOSS-Image-SFT-GGUF",
   },
   {
