@@ -3,6 +3,8 @@ import cobainAnimaCsv from "@/data/charts/cobain-cat/anima.csv?raw";
 import cobainFluxCsv from "@/data/charts/cobain-cat/flux2-klein.csv?raw";
 import cobainKreaQ3Csv from "@/data/charts/cobain-cat/krea2-turbo-q3-k-m.csv?raw";
 import cobainKreaQ4Csv from "@/data/charts/cobain-cat/krea2-turbo-q4-k-s.csv?raw";
+import cobainMiniCsv from "@/data/charts/cobain-cat/minimax-h3-image-pruned-q4-k-s.csv?raw";
+import cobainMossCsv from "@/data/charts/cobain-cat/moss-image-sft-q4-k-m.csv?raw";
 import cobainQwenCsv from "@/data/charts/cobain-cat/qwen2-1-q5-k-m.csv?raw";
 import cobainQwenQ6Csv from "@/data/charts/cobain-cat/qwen2-1-q6-k.csv?raw";
 import cobainZTurboCsv from "@/data/charts/cobain-cat/z-image-turbo.csv?raw";
@@ -15,6 +17,8 @@ import peliFlux3Csv from "@/data/charts/pelirroja/flux3-klein.csv?raw";
 import peliIrisCsv from "@/data/charts/pelirroja/iris.csv?raw";
 import peliKreaQ3Csv from "@/data/charts/pelirroja/krea2-turbo-q3-k-m.csv?raw";
 import peliKreaQ4Csv from "@/data/charts/pelirroja/krea2-turbo-q4-k-s.csv?raw";
+import peliMiniCsv from "@/data/charts/pelirroja/minimax-h3-image-pruned-q4-k-s.csv?raw";
+import peliMossCsv from "@/data/charts/pelirroja/moss-image-sft-q4-k-m.csv?raw";
 import peliQwenQ5Csv from "@/data/charts/pelirroja/qwen2-1-q5-k-m.csv?raw";
 import peliQwenQ6Csv from "@/data/charts/pelirroja/qwen2-1-q6-k.csv?raw";
 import peliZCsv from "@/data/charts/pelirroja/z-image.csv?raw";
@@ -69,6 +73,20 @@ export const diffusionResults: ResultSet[] = [
         time: 266.64,
         alt: "Gato Cobain generado con Krea 2 Turbo Q4",
         chartCsv: cobainKreaQ4Csv,
+      },
+      {
+        src: "/galleries/cobain-cat/minimax-h3-image-pruned-q4-k-s.png",
+        model: "MiniMax-H3-Image Pruned",
+        time: 138.92,
+        alt: "Gato Cobain generado con MiniMax-H3-Image Pruned",
+        chartCsv: cobainMiniCsv,
+      },
+      {
+        src: "/galleries/cobain-cat/moss-image-sft-q4-k-m.png",
+        model: "MOSS-Image-SFT",
+        time: 316.47,
+        alt: "Gato Cobain generado con MOSS-Image-SFT",
+        chartCsv: cobainMossCsv,
       },
       {
         src: "/galleries/cobain-cat/qwen2-1-q5-k-m.png",
@@ -150,6 +168,20 @@ export const diffusionResults: ResultSet[] = [
         chartCsv: peliKreaQ4Csv,
       },
       {
+        src: "/galleries/pelirroja/minimax-h3-image-pruned-q4-k-s.png",
+        model: "MiniMax-H3-Image Pruned",
+        time: 130.28,
+        alt: "Pelirroja con guitarra generada con MiniMax-H3-Image Pruned",
+        chartCsv: peliMiniCsv,
+      },
+      {
+        src: "/galleries/pelirroja/moss-image-sft-q4-k-m.png",
+        model: "MOSS-Image-SFT",
+        time: 320.43,
+        alt: "Pelirroja con guitarra generada con MOSS-Image-SFT",
+        chartCsv: peliMossCsv,
+      },
+      {
         src: "/galleries/pelirroja/qwen2-1-q5-k-m.png",
         model: "Qwen-Image-2.1 Q5",
         time: 679.59,
@@ -223,6 +255,18 @@ export const diffusionResults: ResultSet[] = [
         alt: "Póster de Megaton generado con Krea 2 Turbo Q4",
       },
       {
+        src: "/galleries/megaton/minimax-h3-image-pruned-q4-k-s.png",
+        model: "MiniMax-H3-Image Pruned",
+        time: 131.26,
+        alt: "Póster de Megaton generado con MiniMax-H3-Image Pruned",
+      },
+      {
+        src: "/galleries/megaton/moss-image-sft-q4-k-m.png",
+        model: "MOSS-Image-SFT",
+        time: 316.61,
+        alt: "Póster de Megaton generado con MOSS-Image-SFT",
+      },
+      {
         src: "/galleries/megaton/qwen2-1-q5-k-m.png",
         model: "Qwen-Image-2.1 Q5",
         time: 528.58,
@@ -290,6 +334,18 @@ export const diffusionResults: ResultSet[] = [
         model: "Krea 2 Turbo Q4",
         time: 251.74,
         alt: "Gato anime generado con Krea 2 Turbo Q4",
+      },
+      {
+        src: "/galleries/anime-cat/minimax-h3-image-pruned-q4-k-s.png",
+        model: "MiniMax-H3-Image Pruned",
+        time: 124.99,
+        alt: "Gato anime generado con MiniMax-H3-Image Pruned",
+      },
+      {
+        src: "/galleries/anime-cat/moss-image-sft-q4-k-m.png",
+        model: "MOSS-Image-SFT",
+        time: 300.76,
+        alt: "Gato anime generado con MOSS-Image-SFT",
       },
       {
         src: "/galleries/anime-cat/qwen2-1-q5-k-m.png",

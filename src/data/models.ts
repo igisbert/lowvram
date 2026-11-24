@@ -209,6 +209,22 @@ export const diffusionModels: ModelItem[] = [
     url: "https://huggingface.co/vantagewithai/Krea-2-Turbo-GGUF",
   },
   {
+    name: "MiniMax-H3-Image Pruned",
+    size: "11.5 GB",
+    params: "20.1B",
+    quantization: "Q4_K_S",
+    use: "16 MP, edición, texto",
+    url: "https://huggingface.co/unsloth/MiniMax-H3-Image-GGUF",
+  },
+  {
+    name: "MOSS-Image-SFT",
+    size: "3.2 GB",
+    params: "5.1B",
+    quantization: "Q4_K_M",
+    use: "Texto, layout JSON",
+    url: "https://huggingface.co/unsloth/MOSS-Image-SFT-GGUF",
+  },
+  {
     name: "Qwen-Image-2.1",
     size: "5.0 GB",
     params: "7B",
