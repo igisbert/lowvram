@@ -389,6 +389,14 @@ export const appSoftware: SoftwareItem[] = [
     pros: ["Autodetección de hardware e idioma", "Muchos modelos para utilizar y se descargan automáticamente", "Muy transparente al usuario, simplemente funciona"],
     cons: ["Siempre tienes un modelo cargado en memoria", "Tiene un consumo de recursos considerable"],
   },
+  {
+    name: "ComfyUI",
+    description: "La misma aplicación que permite crear flujos personalizados, también tiene sección de flujos ya hechos y transparentes al usuario.",
+    links: [{ label: "Sitio web", href: "https://comfy.org" }],
+    audience: "Quien quiere una herramienta versátil sin complicaciones.",
+    pros: ["Descarga automática de modelos", "Tus creaciones se guardan como assets y las puedes reutilizar"],
+    cons: ["Ahora mismo no hay mucha variedad de apps", "No puedes elegir cuantizaciones", "No te dice los requisitos mínimos"],
+  },
 ];
 
 export const pinokioApps: PinokioApp[] = [
