@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="body-shading" x1="274" y1="70" x2="765" y2="963" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#007acb"/>
+      <stop offset=".52" stop-color="#006bb9"/>
+      <stop offset="1" stop-color="#0c5798"/>
+    </linearGradient>
+    <linearGradient id="belly-shading" x1="509" y1="626" x2="509" y2="930" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe329"/>
+      <stop offset="1" stop-color="#ffd400"/>
+    </linearGradient>
+    <linearGradient id="beak-shading" x1="509" y1="482" x2="509" y2="735" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f99a0b"/>
+      <stop offset="1" stop-color="#f18b00"/>
+    </linearGradient>
+  </defs>
+  <g id="penguin-body">
+    <path fill="url(#body-shading)" d="M128 1024V375C128 166 296 0 509 0S896 166 896 375V1024Z"/>
+  </g>
+  <g id="belly">
+    <path fill="url(#belly-shading)" d="M220 623H799V651C799 803 670 930 509 930S220 803 220 651Z"/>
+  </g>
+  <g id="face-patches">
+    <path fill="#fcfdfd" d="M220 621V356C220 288 274 232 343 232 416 232 477 288 477 356V495H547V356C547 288 602 232 675 232 744 232 799 288 799 356V621C761 756 643 854 509 854 376 854 257 756 220 621Z"/>
+  </g>
+  <g id="eyes">
+    <path fill="#e8e8e5" d="M411 348C411 391 379 423 345 423S279 391 279 348 311 312 345 312 411 332 411 348ZM739 348C739 391 707 423 673 423S607 391 607 348 639 312 673 312 739 332 739 348Z"/>
+    <path fill="#000" d="M414 385C414 421 385 448 349 448S286 421 286 385 315 322 349 322 414 349 414 385ZM732 385C732 421 703 448 669 448S606 421 606 385 635 322 669 322 732 349 732 385Z"/>
+  </g>
+  <g id="beak-shadow">
+    <path fill="#000" opacity=".035" d="M643 626C643 708 586 768 509 768S375 708 375 626 433 485 509 485 643 544 643 626Z"/>
+  </g>
+  <g id="beak">
+    <path fill="url(#beak-shading)" d="M637 610C637 681 582 735 509 735S384 681 384 610 437 482 509 482 637 538 637 610Z"/>
+    <path fill="#be6308" d="M384 599C422 619 463 629 509 629 556 629 600 617 635 597 637 604 637 613 637 620 630 684 577 735 509 735 440 735 387 684 384 620 384 613 384 606 384 599Z"/>
+  </g>
+</svg>

@@ -8,16 +8,23 @@ import Section from "@/components/Section.astro";
 import SoftwareList from "@/components/SoftwareList.astro";
 import Spotlight from "@/components/Spotlight.astro";
 import SubNav from "@/components/SubNav.astro";
+import VectorDemo from "@/components/VectorDemo.astro";
 import {
   bgResults,
   diffusionResults,
   upscaleResults,
 } from "@/data/image-results";
-import { bgModels, diffusionModels, upscaleModels } from "@/data/models";
+import {
+  bgModels,
+  diffusionModels,
+  upscaleModels,
+  vectorModels,
+} from "@/data/models";
 import {
   bgSoftware,
   diffusionSoftware,
   upscaleSoftware,
+  vectorSoftware,
 } from "@/data/software";
 import { diffusionSpotlights } from "@/data/spotlights";
 import Layout from "@/layouts/Layout.astro";
@@ -26,22 +33,66 @@ const anchors = [
   { label: "Difusión", href: "#difusion" },
   { label: "Upscale", href: "#upscale" },
   { label: "Borrado de fondo", href: "#fondo" },
+  { label: "Vectorizar", href: "#vectorizar" },
+];
+
+const vectorRuns = [
+  {
+    slug: "logo",
+    imageAlt: "Logotipo verde en forma de hoja con una onda en el interior",
+    svgAlt: "El mismo logotipo convertido en SVG",
+    tokens: "717 tokens",
+    duration: "2,6 s",
+    speed: "276,57 t/s",
+  },
+  {
+    slug: "wsl2",
+    imageAlt: "Icono de Windows Subsystem for Linux: un pingüino azul",
+    svgAlt: "El pingüino de WSL convertido en SVG",
+    tokens: "814 tokens",
+    duration: "3,3 s",
+    speed: "244,16 t/s",
+  },
+  {
+    slug: "gato",
+    imageAlt: "Foto de un gato blanco y negro tumbado sobre una manta",
+    svgAlt: "El gato convertido en SVG",
+    tokens: "9.406 tokens",
+    duration: "44 s",
+    speed: "209,42 t/s",
+  },
+  {
+    slug: "ilustracion",
+    imageAlt: "Ilustración de línea de una mujer de perfil sobre fondo blanco",
+    svgAlt: "La ilustración convertida en SVG",
+    tokens: "9.808 tokens",
+    duration: "46 s",
+    speed: "209,62 t/s",
+  },
+  {
+    slug: "monalisa",
+    imageAlt: "La Mona Lisa de Leonardo da Vinci",
+    svgAlt: "La Mona Lisa convertida en SVG",
+    tokens: "14.555 tokens",
+    duration: "1 min 17 s",
+    speed: "188,87 t/s",
+  },
 ];
 ---
 
 <Layout
   title="Modelos de imagen"
-  description="Difusión, upscale y otros modelos de imagen ejecutados en local en una RTX 2070 con 8 GB de VRAM, con resultados comparables."
+  description="Difusión, upscale, borrado de fondo y vectorización de imágenes ejecutados en local en una RTX 2070 con 8 GB de VRAM, con resultados comparables."
   seoTitle="Modelos de imagen y difusión · IA local con 8 GB de VRAM"
 >
   <Header />
   <main id="main">
     <div class="container page-head">
-      <p class="eyebrow">Difusión, upscale y segmentación</p>
+      <p class="eyebrow">Difusión, upscale, fondo y vectorización</p>
       <h1>Modelos de imagen</h1>
       <p class="lead">
-        Generar desde cero, ampliar y eliminar fondos. Cada uno con su software,
-        sus modelos y sus resultados.
+        Generar desde cero, ampliar, eliminar fondos y convertir en vectores.
+        Cada uno con su software, sus modelos y sus resultados.
       </p>
       <SubNav items={anchors} />
     </div>
@@ -98,6 +149,34 @@ const anchors = [
       <ModelTable items={bgModels} />
       <h3 class="group" id="resultados-fondo">Resultados conseguidos</h3>
       <ResultShowcase sets={bgResults} scrollTarget="resultados-fondo" />
+    </Section>
+
+    <Section
+      eyebrow="De una foto a un vector editable"
+      title="Vectorizar"
+      id="vectorizar"
+    >
+      <h3 class="group">Software</h3>
+      <SoftwareList items={vectorSoftware} />
+      <h3 class="group">Modelos que he probado</h3>
+      <ModelTable items={vectorModels} />
+      <h3 class="group">Resultados conseguidos</h3>
+      {
+        vectorRuns.map((run) => (
+          <VectorDemo
+            image={`/galleries/vector/${run.slug}.webp`}
+            imageAlt={run.imageAlt}
+            svg={`/galleries/vector/${run.slug}.svg`}
+            svgAlt={run.svgAlt}
+            model="Unlimited-SVG"
+            fullModel="Unlimited-SVG-Q8_0.gguf"
+            runner="llama-server"
+            tokens={run.tokens}
+            duration={run.duration}
+            speed={run.speed}
+          />
+        ))
+      }
     </Section>
   </main>
   <Footer />

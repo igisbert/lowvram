@@ -270,6 +270,34 @@ export const bgSoftware: SoftwareItem[] = [
   },
 ];
 
+export const vectorSoftware: SoftwareItem[] = [
+  {
+    name: "llama.cpp",
+    description:
+      "Motor en C++ que ejecuta modelos GGUF en CPU y GPU, y reparte las capas entre ambas para aprovechar al máximo la VRAM disponible.",
+    links: [
+      { label: "Ver en GitHub", href: "https://github.com/ggml-org/llama.cpp" },
+      { label: "Guía", href: "https://ai.manz.dev/learn/setup/llamacpp/" },
+    ],
+    audience: "Quien ya sirve modelos en GGUF y no quiere montar nada más.",
+    pros: ["Mismo flujo que el resto de modelos GGUF"],
+    cons: ["El proyector de imagen (mmproj) va aparte"],
+    recommended: true,
+  },
+  {
+    name: "ComfyUI",
+    description:
+    "Nodos que cargan el modelo y devuelven el SVG dentro del propio flujo, junto al resto de pasos de imagen.",
+    links: [
+      { label: "Ver en GitHub", href: "https://github.com/NidAll/ComfyUI-Unlimited-SVG" },
+      { label: "Guía", href: "https://ai.manz.dev/guides/image/comfyui/" },
+    ],
+    audience: "Quien ya está familiarizado con los flujos de ComfyUI.",
+    pros: ["Es más visual de usar"],
+    cons: ["Hay que montar el flujo e instalar sus nodos"],
+  },
+];
+
 export const videoSoftware: SoftwareItem[] = [
   {
     name: "ComfyUI",
@@ -363,7 +391,7 @@ export const appSoftware: SoftwareItem[] = [
     links: [{ label: "Sitio web", href: "https://pinokio.co" }],
     audience: "Quien quiere probar aplicaciones de IA sin pelearse con Python u otras herramientas.",
     pros: ["Puedes ejecutar aplicaciones de IA sin complicaciones", "Un catálogo enorme donde elegir"],
-    cons: ["Utiliza mucho espacio en disco", "Consume más recursos que los motores de inferencia sueltos", "Las aplicaciones no verificadas pueden contener malware"],
+    cons: ["Utiliza mucho espacio en disco", "Consume más recursos que los motores o las aplicaciones standalone", "Las aplicaciones no verificadas pueden contener malware"],
   },
   {
     name: "Voicebox",
@@ -387,11 +415,11 @@ export const appSoftware: SoftwareItem[] = [
     links: [{ label: "Sitio web", href: "https://anoma.ly/hex/" }],
     audience: "Quien quiere escribir usando la voz.",
     pros: ["Autodetección de hardware e idioma", "Muchos modelos para utilizar y se descargan automáticamente", "Muy transparente al usuario, simplemente funciona"],
-    cons: ["Siempre tienes un modelo cargado en memoria", "Tiene un consumo de recursos considerable"],
+    cons: ["Siempre tienes un modelo cargado en memoria"],
   },
   {
     name: "ComfyUI",
-    description: "La misma aplicación que permite crear flujos personalizados, también tiene sección de flujos ya hechos y transparentes al usuario.",
+    description: "La misma aplicación que permite crear flujos personalizados, también tiene sección de aplicaciones ya hechas y transparentes al usuario.",
     links: [{ label: "Sitio web", href: "https://comfy.org" }],
     audience: "Quien quiere una herramienta versátil sin complicaciones.",
     pros: ["Descarga automática de modelos", "Tus creaciones se guardan como assets y las puedes reutilizar"],
@@ -435,5 +463,17 @@ export const pinokioApps: PinokioApp[] = [
     purpose:
       "Para hacer OCR a fotos y documentos.",
     url: "https://pinokio.co/apps/github-com-theawaken1-lightonocr-2-1b-pinokio",
+  },
+  {
+    name: "StemXtract",
+    purpose:
+      "Para separar la voz de la música en archivos de audio.",
+    url: "https://pinokio.co/apps/github-com-theawaken1-stemxtract",
+  },
+  {
+    name: "TalkingHead",
+    purpose:
+      "Crea vídeo a partir de una foto y un audio.",
+    url: "https://pinokio.co/apps/github-com-cocktailpeanut-talkinghead-pinokio",
   },
 ];

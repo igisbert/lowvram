@@ -313,6 +313,19 @@ export const bgModels: ModelItem[] = [
   },
 ];
 
+export const vectorModels: ModelItem[] = [
+  {
+    name: "Unlimited-SVG",
+    size: "3.13 GB",
+    params: "3.3B",
+    quantization: "Q8_0",
+    moe: true,
+    input: ["imagen"],
+    use: "Foto o captura a SVG editable",
+    url: "https://huggingface.co/markldn/Unlimited-SVG-GGUF",
+  },
+];
+
 export const videoModels: ModelItem[] = [
   {
     name: "Wan2.2-TI2V-5B",
