@@ -435,45 +435,51 @@ export const pinokioApps: PinokioApp[] = [
     url: "https://pinokio.co/apps/github-com-facefusion-facefusion-pinokio",
   },
   {
+    name: "BEN3",
+    purpose:
+      "Elimina el fondo de una imagen con gran precisión.",
+    url: "https://pinokio.co/apps/github-com-cocktailpeanut-ben3-pinokio",
+  },
+  {
     name: "LivePortrait",
     purpose:
       "Convierte un retrato a vídeo usando otro vídeo como referencia.",
     url: "https://pinokio.co/apps/github-com-pinokiofactory-liveportrait",
   },
   {
-    name: "RMBG-2-Studio",
-    purpose:
-      "Borra el fondo de una imagen con BRIA-RMBG-2.0 (licencia no comercial).",
-    url: "https://pinokio.co/apps/github-com-pinokiofactory-rmbg-2-studio",
-  },
-  {
     name: "Whisper-WebUI",
     purpose:
-      "Transcribe audio en local con Whisper.",
+    "Transcribe audio en local con Whisper.",
     url: "https://pinokio.co/apps/github-com-pinokiofactory-whisper-webui",
   },
   {
     name: "Clarity Refiners UI",
     purpose:
-      "Mejora la calidad de las imágenes. No reescala, reinterpreta.",
+    "Mejora la calidad de las imágenes. No reescala, reinterpreta.",
     url: "https://pinokio.co/apps/github-com-pinokiofactory-clarity-refiners-ui",
   },
   {
     name: "LightOnOCR-2-1B",
     purpose:
-      "Para hacer OCR a fotos y documentos.",
+    "Para hacer OCR a fotos y documentos.",
     url: "https://pinokio.co/apps/github-com-theawaken1-lightonocr-2-1b-pinokio",
   },
   {
     name: "StemXtract",
     purpose:
-      "Para separar la voz de la música en archivos de audio.",
+    "Para separar la voz de la música en archivos de audio.",
     url: "https://pinokio.co/apps/github-com-theawaken1-stemxtract",
   },
   {
     name: "TalkingHead",
     purpose:
-      "Crea vídeo a partir de una foto y un audio.",
+    "Crea vídeo a partir de una foto y un audio.",
     url: "https://pinokio.co/apps/github-com-cocktailpeanut-talkinghead-pinokio",
+  },
+  {
+    name: "RMBG-2-Studio",
+    purpose:
+      "Borra el fondo de una imagen con BRIA-RMBG-2.0 (licencia no comercial).",
+    url: "https://pinokio.co/apps/github-com-pinokiofactory-rmbg-2-studio",
   },
 ];
