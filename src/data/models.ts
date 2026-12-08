@@ -78,6 +78,17 @@ export const llmModels: ModelItem[] = [
     use: "",
     url: "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
   },
+  {
+    name: "Qwen4-35B-A3B",
+    size: "28.7 GB",
+    params: "35B",
+    quantization: "IQ3_XXS",
+    moe: true,
+    mtp: true,
+    input: ["texto", "imagen"],
+    use: "",
+    url: "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+  },
 ];
 
 export const transcriptionModels: ModelItem[] = [

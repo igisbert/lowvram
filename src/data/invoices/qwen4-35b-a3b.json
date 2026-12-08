@@ -1,0 +1,35 @@
+{
+  "cliente": {
+    "nombre": "Marina Ejemplo García",
+    "numero_cliente": "CLIENTE-DEMO-00481"
+  },
+  "servicios": [
+    {
+      "concepto": "Fibra óptica",
+      "descripcion": "Conexión de fibra de 600 Mb",
+      "importe": 29.9
+    },
+    {
+      "concepto": "Tarifa móvil",
+      "descripcion": "Plan móvil con 30 GB de datos",
+      "importe": 12.0
+    },
+    {
+      "concepto": "Llamadas adicionales",
+      "descripcion": "Consumo fuera de la tarifa incluida",
+      "importe": 1.35
+    },
+    {
+      "concepto": "Descuento promocional",
+      "descripcion": "Oferta de bienvenida (3 primeros meses)",
+      "importe": -5.0
+    }
+  ],
+  "resumen": {
+    "base_imponible": 38.25,
+    "iva_porcentaje": 21,
+    "iva_importe": 8.03,
+    "total_a_pagar": 46.28
+  },
+  "forma_de_pago": "Domiciliación bancaria (cuenta ES00 0000 0000 0000 0000 0000)"
+}

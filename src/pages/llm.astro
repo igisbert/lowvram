@@ -5,8 +5,10 @@ import Info from "@/components/Info.astro";
 import InvoiceDemo from "@/components/InvoiceDemo.astro";
 import CalculadoraLing from "@/components/llm/ling-3.0-tiny-q5_k_m/calculadora.astro";
 import CalculadoraQwen from "@/components/llm/qwen3.6-35b-a3b-iq2_xxs/Calculadora.astro";
+import CalculadoraQwen4 from "@/components/llm/qwen4-35b-a3b-iq3_xxs/Calculadora.astro";
 import MusicPlayerQwen from "@/components/llm/qwen3.6-35b-a3b-iq2_xxs/MusicPlayer.astro";
 import LandingQwen from "@/components/llm/qwen3.6-35b-a3b-iq2_xxs/Landing.astro";
+import LandingQwen4 from "@/components/llm/qwen4-35b-a3b-iq3_xxs/Landing.astro";
 import LandingLfm from "@/components/llm/lfm2.5-24b-a2b-q3_k_xl/Landing.astro";
 import FAQLing from "@/components/llm/ling-3.0-tiny-q5_k_m/FAQ.astro";
 import LandingLing from "@/components/llm/ling-3.0-tiny-q5_k_m/Landing.astro";
@@ -16,14 +18,18 @@ import WritingLing from "@/components/llm/ling-3.0-tiny-q5_k_m/Writing.astro";
 import WritingMiMo from "@/components/llm/mimo-v2.6-distill-qwen-9b-q4_k_s/Writing.astro";
 import WritingNemotron from "@/components/llm/nvidia-nemotron-3.5-bolt-e4b-q4_k_xl/Writing.astro";
 import WritingQwen from "@/components/llm/qwen3.6-35b-a3b-iq2_xxs/Writing.astro";
+import WritingQwen4 from "@/components/llm/qwen4-35b-a3b-iq3_xxs/Writing.astro";
 import CalculadoraLfm from "@/components/llm/lfm2.5-24b-a2b-q3_k_xl/Calculadora.astro";
 import MusicPlayerLfm from "@/components/llm/lfm2.5-24b-a2b-q3_k_xl/MusicPlayer.astro";
 import FAQMimo from "@/components/llm/mimo-v2.6-distill-qwen-9b-q4_k_s/FAQ.astro";
 import FAQQwen from "@/components/llm/qwen3.6-35b-a3b-iq2_xxs/FAQ.astro";
+import FAQQwen4 from "@/components/llm/qwen4-35b-a3b-iq3_xxs/FAQ.astro";
 import FAQLfm from "@/components/llm/lfm2.5-24b-a2b-q3_k_xl/FAQ.astro";
 import MusicPlayerLing from "@/components/llm/ling-3.0-tiny-q5_k_m/MusicPlayer.astro";
+import MusicPlayerQwen4 from "@/components/llm/qwen4-35b-a3b-iq3_xxs/MusicPlayer.astro";
 import SnakeNemotron from "@/components/llm/nvidia-nemotron-3.5-bolt-e4b-q4_k_xl/Snake.astro";
 import SnakeGame from "@/components/llm/qwen3.6-35b-a3b-iq2_xxs/SnakeGame.astro";
+import SnakeQwen4 from "@/components/llm/qwen4-35b-a3b-iq3_xxs/SnakeGame.astro";
 import SnakeLfm from "@/components/llm/lfm2.5-24b-a2b-q3_k_xl/Snake.astro";
 import CalculadoraNemotron from "@/components/llm/nvidia-nemotron-3.5-bolt-e4b-q4_k_xl/Calculadora.astro";
 import MusicPlayerNemotron from "@/components/llm/nvidia-nemotron-3.5-bolt-e4b-q4_k_xl/MusicPlayer.astro";
@@ -44,6 +50,7 @@ import invoiceLing from "@/data/invoices/ling-3.0-tiny.json?raw";
 import invoiceMiMo from "@/data/invoices/mimo-v2.6-distill-qwen-9b.json";
 import invoiceNemotron from "@/data/invoices/nvidia-nemotron-3.5-bolt-e4b.json?raw";
 import invoiceQwen from "@/data/invoices/qwen3.6-35b-a3b.json?raw";
+import invoiceQwen4 from "@/data/invoices/qwen4-35b-a3b.json?raw";
 import invoicePrompt from "@/data/invoices/prompt.txt?raw";
 import Layout from "@/layouts/Layout.astro";
 
@@ -93,8 +100,8 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
     <Section eyebrow="En acción" title="Pruebas">
       <TextBox title="Cómo se han hecho las pruebas">
         <p>
-          Cada prueba se generó entre 3 y 5 veces usando en un solo prompt y
-          se eligió la que mejor funcionaba. Solo se han renombrado clases y
+          Cada prueba se generó entre 3 y 5 veces usando en un solo prompt y se
+          eligió la que mejor funcionaba. Solo se han renombrado clases y
           eliminado IDs para evitar colisiones, algo que no es culpa de los
           modelos ni cambia el comportamiento del artefacto.
         </p>
@@ -131,6 +138,7 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
         </Trial>
         <Trial
           model="Qwen3.6-35B"
+          fullModel="Qwen3.6-35B-A3B-UD-IQ2_XXS.gguf"
           runner="Pi"
           tokens="21.683 tokens"
           duration="8 min 40 s"
@@ -148,8 +156,18 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
         >
           <CalculadoraLfm />
         </Trial>
+        <Trial
+          model="Qwen4-35B-A3B"
+          fullModel="Qwen4-35B-A3B-UD-IQ3_XXS.gguf"
+          runner="Pi"
+          tokens="40.191 tokens"
+          duration="28 min 21 s"
+          speed="17 t/s"
+        >
+          <CalculadoraQwen4 />
+        </Trial>
       </TrialGroup>
-      <TrialGroup title="MusicPlayer" count={4}>
+      <TrialGroup title="MusicPlayer" count={5}>
         <Trial
           model="NVIDIA-Nemotron-3.5-Bolt-E4B"
           fullModel="NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf"
@@ -173,6 +191,7 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
         <Trial
           runner="llama-server"
           model="Qwen3.6-35B"
+          fullModel="Qwen3.6-35B-A3B-UD-IQ2_XXS.gguf"
           tokens="5.461 tokens"
           duration="2 min 30 s"
           speed="36,18 t/s"
@@ -189,8 +208,18 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
         >
           <MusicPlayerLfm />
         </Trial>
+        <Trial
+          model="Qwen4-35B-A3B"
+          fullModel="Qwen4-35B-A3B-UD-IQ3_XXS.gguf"
+          runner="Pi"
+          tokens="10.570 tokens"
+          duration="9 min 27 s"
+          speed="18 t/s"
+        >
+          <MusicPlayerQwen4 />
+        </Trial>
       </TrialGroup>
-      <TrialGroup title="FAQ" count={5}>
+      <TrialGroup title="FAQ" count={6}>
         <Trial
           model="NVIDIA-Nemotron-3.5-Bolt-E4B"
           fullModel="NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf"
@@ -223,6 +252,7 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
         <Trial
           runner="Pi"
           model="Qwen3.6-35B"
+          fullModel="Qwen3.6-35B-A3B-UD-IQ2_XXS.gguf"
           tokens="3.036 tokens"
           duration="1 min 17 s"
           speed="37,11 t/s"
@@ -239,8 +269,18 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
         >
           <FAQLfm />
         </Trial>
+        <Trial
+          model="Qwen4-35B-A3B"
+          fullModel="Qwen4-35B-A3B-UD-IQ3_XXS.gguf"
+          runner="Pi"
+          tokens="4.509 tokens"
+          duration="4 min 27 s"
+          speed="17 t/s"
+        >
+          <FAQQwen4 />
+        </Trial>
       </TrialGroup>
-      <TrialGroup title="Landing Page" count={5}>
+      <TrialGroup title="Landing Page" count={6}>
         <Trial
           model="NVIDIA-Nemotron-3.5-Bolt-E4B"
           fullModel="NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf"
@@ -272,6 +312,7 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
         <Trial
           runner="Pi"
           model="Qwen3.6-35B"
+          fullModel="Qwen3.6-35B-A3B-UD-IQ2_XXS.gguf"
           tokens="6.736 tokens"
           duration="2 min 49 s"
           speed="38 t/s"
@@ -287,8 +328,18 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
         >
           <LandingLfm />
         </Trial>
+        <Trial
+          model="Qwen4-35B-A3B"
+          fullModel="Qwen4-35B-A3B-UD-IQ3_XXS.gguf"
+          runner="Pi"
+          tokens="25.600 tokens"
+          duration="19 min 53 s"
+          speed="19 t/s"
+        >
+          <LandingQwen4 />
+        </Trial>
       </TrialGroup>
-      <TrialGroup title="Snake" count={3}>
+      <TrialGroup title="Snake" count={4}>
         <Trial
           model="NVIDIA-Nemotron-3.5-Bolt-E4B"
           fullModel="NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf"
@@ -301,6 +352,7 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
         </Trial>
         <Trial
           model="Qwen3.6-35B"
+          fullModel="Qwen3.6-35B-A3B-UD-IQ2_XXS.gguf"
           runner="Pi"
           tokens="16.320 tokens"
           duration="6 min 15 s"
@@ -318,10 +370,20 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
         >
           <SnakeLfm />
         </Trial>
+        <Trial
+          model="Qwen4-35B-A3B"
+          fullModel="Qwen4-35B-A3B-UD-IQ3_XXS.gguf"
+          runner="Pi"
+          tokens="9.714 tokens"
+          duration="9 min 14 s"
+          speed="19 t/s"
+        >
+          <SnakeQwen4 />
+        </Trial>
       </TrialGroup>
 
       <h3 class="group">Texto y datos</h3>
-      <TrialGroup title="Correo: corrección, formal y resumen" count={5}>
+      <TrialGroup title="Correo: corrección, formal y resumen" count={6}>
         <Trial
           model="NVIDIA-Nemotron-3.5-Bolt-E4B"
           fullModel="NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf"
@@ -353,6 +415,7 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
         </Trial>
         <Trial
           model="Qwen3.6-35B"
+          fullModel="Qwen3.6-35B-A3B-UD-IQ2_XXS.gguf"
           runner="Pi"
           tokens="4.367 tokens"
           duration="1 min 7 s"
@@ -370,8 +433,18 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
         >
           <WritingLfm />
         </Trial>
+        <Trial
+          model="Qwen4-35B-A3B"
+          fullModel="Qwen4-35B-A3B-UD-IQ3_XXS.gguf"
+          runner="Pi"
+          tokens="8.000 tokens"
+          duration="3 min 46 s"
+          speed="20 t/s"
+        >
+          <WritingQwen4 />
+        </Trial>
       </TrialGroup>
-      <TrialGroup title="Factura a JSON" count={5}>
+      <TrialGroup title="Factura a JSON" count={6}>
         <Trial
           model="NVIDIA-Nemotron-3.5-Bolt-E4B"
           fullModel="NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf"
@@ -418,6 +491,7 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
         </Trial>
         <Trial
           model="Qwen3.6-35B"
+          fullModel="Qwen3.6-35B-A3B-UD-IQ2_XXS.gguf"
           runner="llama-server"
           tokens="947 tokens"
           duration="24 s"
@@ -445,6 +519,21 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
             output={invoiceLfm.trim()}
           />
         </Trial>
+        <Trial
+          model="Qwen4-35B-A3B"
+          fullModel="Qwen4-35B-A3B-UD-IQ3_XXS.gguf"
+          runner="Pi"
+          tokens="2.051 tokens"
+          duration="1 min 31 s"
+          speed="19 t/s"
+        >
+          <InvoiceDemo
+            pdf="/invoices/invoice.pdf"
+            pdfName="invoice.pdf"
+            prompt={invoicePrompt.trim()}
+            output={invoiceQwen4.trim()}
+          />
+        </Trial>
       </TrialGroup>
       <TextBox title="Sobre los artefactos interactivos">
         <p>
@@ -457,7 +546,9 @@ const invoiceMiMoJson = JSON.stringify(invoiceMiMo, null, 2);
     </Section>
     <Section eyebrow="Veredicto" title="Resultados conseguidos">
       <div class="verdicts">
-        {verdicts.map((verdict) => <Verdict verdict={verdict} />)}
+        {verdicts.map((verdict) => (
+          <Verdict verdict={verdict} />
+        ))}
       </div>
       <TextBox title="Conclusión">
         <p>

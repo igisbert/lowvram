@@ -1,0 +1,222 @@
+---
+// FAQ component: self-contained, scoped styles, vanilla JS toggle.
+const faqs = [
+  {
+    question: "¿Qué es exactamente este proyecto?",
+    answer:
+      "Es un proyecto experimental centrado en el rendimiento con poca memoria. Está construido con Astro y JavaScript vanilla, sin frameworks ni dependencias externas de interfaz.",
+  },
+  {
+    question: "¿Necesito instalar algo para usarlo?",
+    answer:
+      "No. El componente es totalmente autónomo: incluye su propio marcado, estilos y lógica. Basta con importarlo en cualquier página de Astro y renderizarlo.",
+  },
+  {
+    question: "¿Es accesible?",
+    answer:
+      "Sí. Cada pregunta es un botón con aria-expanded y aria-controls, el foco es siempre visible y las transiciones respetan la preferencia de movimiento reducido del sistema.",
+  },
+  {
+    question: "¿Puedo cambiar las preguntas y respuestas?",
+    answer:
+      "Claro. Edita el array faqs en el frontmatter de este archivo con tus propias entradas y el componente se encargará del resto, generando los ids de forma automática.",
+  },
+  {
+    question: "¿Funciona bien en móviles?",
+    answer:
+      "Sí. El diseño es responsive: la tipografía y los espaciados se adaptan en pantallas pequeñas y toda la interacción funciona con toque, teclado y ratón.",
+  },
+];
+
+// Unique ids used only for aria-controls (never in CSS/JS selectors).
+const uniquePrefix = `faq-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<section>
+  <style>
+    /* Scoped by Astro: nothing outside .qwen4-faq is affected. */
+    .qwen4-faq {
+      --faq-bg: #16181d;
+      --faq-surface: #1d2026;
+      --faq-text: #e8eaee;
+      --faq-muted: #9aa1ad;
+      --faq-accent: #7dd3a7;
+      --faq-border: #2b2f38;
+
+      max-width: 62ch;
+      margin-inline: auto;
+      padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 1.5rem);
+      color: var(--faq-text);
+      background: var(--faq-bg);
+      border: 1px solid var(--faq-border);
+      border-radius: 14px;
+      font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
+      line-height: 1.6;
+
+      & h2 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      & .qwen4-faq-intro {
+        margin: 0 0 1.75rem;
+        color: var(--faq-muted);
+        font-size: 0.95rem;
+      }
+
+      & .qwen4-faq-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--faq-border);
+      }
+
+      & .qwen4-faq-item {
+        border-bottom: 1px solid var(--faq-border);
+      }
+
+      & .qwen4-faq-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        width: 100%;
+        padding: 1rem 0.25rem;
+        background: none;
+        border: none;
+        color: inherit;
+        font: inherit;
+        font-size: 1.05rem;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+
+        &:hover {
+          color: var(--faq-accent);
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--faq-accent);
+          outline-offset: 3px;
+          border-radius: 6px;
+        }
+
+        /* Pure-CSS plus/minus indicator. */
+        &::after {
+          content: "";
+          flex-shrink: 0;
+          width: 0.75rem;
+          height: 0.75rem;
+          background:
+            linear-gradient(var(--faq-muted), var(--faq-muted)) center / 100%
+              2px no-repeat,
+            linear-gradient(var(--faq-muted), var(--faq-muted)) center / 2px
+              100% no-repeat;
+          transition: transform 0.3s ease;
+        }
+      }
+
+      & .qwen4-faq-trigger[aria-expanded="true"] {
+        color: var(--faq-accent);
+
+        &::after {
+          transform: rotate(45deg);
+        }
+      }
+
+      /* Height animation without jumps: grid rows 0fr -> 1fr. */
+      & .qwen4-faq-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.3s ease;
+
+        &[data-open="true"] {
+          grid-template-rows: 1fr;
+        }
+      }
+
+      & .qwen4-faq-panel-inner {
+        overflow: hidden;
+        min-height: 0;
+
+        & > p {
+          margin: 0;
+          padding: 0 0.25rem 1.1rem;
+          color: var(--faq-muted);
+          font-size: 0.95rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        & .qwen4-faq-panel {
+          transition: none;
+        }
+
+        & .qwen4-faq-trigger::after {
+          transition: none;
+        }
+      }
+
+      @media (max-width: 480px) {
+        & .qwen4-faq-trigger {
+          font-size: 1rem;
+        }
+      }
+    }
+  </style>
+
+  <div class="qwen4-faq">
+    <h2>Preguntas frecuentes</h2>
+    <p class="qwen4-faq-intro">Todo lo que necesitas saber antes de empezar.</p>
+
+    <ul class="qwen4-faq-list">
+      {faqs.map((faq, index) => {
+        const buttonId = `${uniquePrefix}-trigger-${index + 1}`;
+        const panelId = `${uniquePrefix}-panel-${index + 1}`;
+        return (
+          <li class="qwen4-faq-item">
+            <button
+              type="button"
+              class="qwen4-faq-trigger"
+              id={buttonId}
+              aria-expanded="false"
+              aria-controls={panelId}
+              data-target={panelId}
+            >
+              {faq.question}
+            </button>
+            <div class="qwen4-faq-panel" id={panelId} data-open="false">
+              <div class="qwen4-faq-panel-inner">
+                <p>{faq.answer}</p>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+  <script>
+    // @ts-nocheck
+    // Component-scoped behaviour: toggle expanded state and data attribute.
+    document.querySelectorAll(".qwen4-faq").forEach((root) => {
+      root.querySelectorAll(".qwen4-faq-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const expanded = trigger.getAttribute("aria-expanded") === "true";
+          const panel = document.getElementById(trigger.dataset.target);
+
+          trigger.setAttribute("aria-expanded", String(!expanded));
+          if (panel) {
+            panel.dataset.open = String(!expanded);
+          }
+        });
+      });
+    });
+  </script>
+</section>

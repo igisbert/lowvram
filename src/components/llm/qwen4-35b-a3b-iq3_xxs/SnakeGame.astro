@@ -1,0 +1,488 @@
+<section class="qwen4-snake-game" tabindex="0" aria-label="Juego de la serpiente">
+  <div class="qwen4-snake-game__hud">
+    <p class="qwen4-snake-game__stat">
+      Puntos{" "}
+      <output class="qwen4-snake-game__value" data-score>
+        0
+      </output>
+    </p>
+    <p class="qwen4-snake-game__stat">
+      Récord{" "}
+      <output class="qwen4-snake-game__value" data-best>
+        0
+      </output>
+    </p>
+  </div>
+
+  <div class="qwen4-snake-game__board">
+    <canvas
+      class="qwen4-snake-game__canvas"
+      data-canvas
+      width="400"
+      height="400"
+      aria-hidden="true"
+    ></canvas>
+    <p class="qwen4-snake-game__message" data-message aria-live="polite"></p>
+  </div>
+
+  <div class="qwen4-snake-game__dpad">
+    <button
+      type="button"
+      class="qwen4-snake-game__dpad-btn qwen4-snake-game__dpad-btn--up"
+      data-dir="up"
+      aria-label="Mover
+ arriba"
+    >
+      <span class="qwen4-snake-game__arrow qwen4-snake-game__arrow--up"></span>
+    </button>
+    <button
+      type="button"
+      class="qwen4-snake-game__dpad-btn qwen4-snake-game__dpad-btn--left"
+      data-dir="left"
+      aria-label="Mover
+ izquierda"
+    >
+      <span class="qwen4-snake-game__arrow qwen4-snake-game__arrow--left"></span>
+    </button>
+    <button
+      type="button"
+      class="qwen4-snake-game__dpad-btn qwen4-snake-game__dpad-btn--down"
+      data-dir="down"
+      aria-label="Mover
+ abajo"
+    >
+      <span class="qwen4-snake-game__arrow qwen4-snake-game__arrow--down"></span>
+    </button>
+    <button
+      type="button"
+      class="qwen4-snake-game__dpad-btn qwen4-snake-game__dpad-btn--right"
+      data-dir="right"
+      aria-label="Mover
+ derecha"
+    >
+      <span class="qwen4-snake-game__arrow qwen4-snake-game__arrow--right"></span>
+    </button>
+  </div>
+</section>
+
+<style>
+  .qwen4-snake-game {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    color: #e8ecf3;
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #7c9cff;
+      outline-offset: 6px;
+      border-radius: 10px;
+    }
+  }
+
+  .qwen4-snake-game__hud {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .qwen4-snake-game__stat {
+    margin: 0;
+    color: #9aa4b2;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+  }
+
+  .qwen4-snake-game__value {
+    color: #e8ecf3;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .qwen4-snake-game__board {
+    position: relative;
+    width: 100%;
+  }
+
+  .qwen4-snake-game__canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background: #0b0e14;
+    border: 1px solid #2a2f3a;
+    border-radius: 10px;
+  }
+
+  .qwen4-snake-game__message {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 1rem;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #e8ecf3;
+    background: rgba(8, 10, 15, 0.78);
+    border-radius: 10px;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .qwen4-snake-game[data-state="running"] .qwen4-snake-game__message {
+    opacity: 0;
+  }
+
+  .qwen4-snake-game__dpad {
+    display: none;
+    grid-template-areas:
+      ". up ."
+      "left down right";
+    gap: 0.5rem;
+    padding-top: 0.25rem;
+  }
+
+  .qwen4-snake-game__dpad-btn {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    background: #171b24;
+    border: 1px solid #2a2f3a;
+    border-radius: 12px;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    &:active {
+      background: #232937;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #7c9cff;
+      outline-offset: 2px;
+    }
+
+    &--up {
+      grid-area: up;
+    }
+
+    &--left {
+      grid-area: left;
+    }
+
+    &--down {
+      grid-area: down;
+    }
+
+    &--right {
+      grid-area: right;
+    }
+  }
+
+  .qwen4-snake-game__arrow {
+    width: 0;
+    height: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+
+    &--up {
+      border-bottom: 14px solid #cfd6e4;
+    }
+
+    &--down {
+      border-top: 14px solid #cfd6e4;
+    }
+
+    &--left {
+      border-right: 14px solid #cfd6e4;
+    }
+
+    &--right {
+      border-left: 14px solid #cfd6e4;
+    }
+  }
+
+  @media (hover: none), (max-width: 600px) {
+    .qwen4-snake-game__dpad {
+      display: grid;
+    }
+  }
+</style>
+
+<script>
+  // @ts-nocheck
+  document.querySelectorAll(".qwen4-snake-game").forEach(setupGame);
+
+  function setupGame(root) {
+    const GRID = 20;
+    const SIZE = 400;
+    const CELL = SIZE / GRID;
+    const BASE_SPEED = 150;
+    const MIN_SPEED = 70;
+    const SPEED_STEP = 6;
+
+    const canvas = root.querySelector("[data-canvas]");
+    const ctx = canvas.getContext("2d");
+    const messageEl = root.querySelector("[data-message]");
+    const scoreEl = root.querySelector("[data-score]");
+    const bestEl = root.querySelector("[data-best]");
+
+    const DELTAS = {
+      up: [0, -1],
+      down: [0, 1],
+      left: [-1, 0],
+      right: [1, 0],
+    };
+    const OPPOSITE = { up: "down", down: "up", left: "right", right: "left" };
+    const KEY_DIRS = {
+      ArrowUp: "up",
+      KeyW: "up",
+      ArrowDown: "down",
+      KeyS: "down",
+      ArrowLeft: "left",
+      KeyA: "left",
+      ArrowRight: "right",
+      KeyD: "right",
+    };
+
+    let mode = "idle"; // idle | running | paused | over
+    let snake = [];
+    let dir = "right";
+    let queued = [];
+    let food = { x: 0, y: 0 };
+    let score = 0;
+    let best = 0;
+    let rafId = null;
+    let lastTime = 0;
+    let accumulator = 0;
+
+    function setMode(next) {
+      mode = next;
+      root.dataset.state = next;
+      updateMessage();
+    }
+
+    function updateMessage() {
+      if (mode === "idle") {
+        messageEl.textContent = "Haz clic o pulsa una tecla para empezar";
+      } else if (mode === "paused") {
+        messageEl.textContent =
+          "Pausa. Pulsa la barra espaciadora para continuar";
+      } else if (mode === "over") {
+        messageEl.textContent =
+          "Fin del juego. Puntos: " + score + ". Pulsa Enter para reiniciar";
+      } else {
+        messageEl.textContent = "";
+      }
+    }
+
+    function placeFood() {
+      do {
+        food = {
+          x: Math.floor(Math.random() * GRID),
+          y: Math.floor(Math.random() * GRID),
+        };
+      } while (snake.some((s) => s.x === food.x && s.y === food.y));
+    }
+
+    function reset() {
+      snake = [
+        { x: 9, y: 10 },
+        { x: 8, y: 10 },
+        { x: 7, y: 10 },
+      ];
+      dir = "right";
+      queued = [];
+      score = 0;
+      scoreEl.textContent = "0";
+      bestEl.textContent = String(best);
+      placeFood();
+      draw();
+    }
+
+    function queueDir(next) {
+      const last = queued.length > 0 ? queued[queued.length - 1] : dir;
+      if (next === last || next === OPPOSITE[last]) return;
+      if (queued.length < 2) queued.push(next);
+    }
+
+    function currentDelay() {
+      return Math.max(MIN_SPEED, BASE_SPEED - score * SPEED_STEP);
+    }
+
+    function step() {
+      if (queued.length > 0) dir = queued.shift();
+      const [dx, dy] = DELTAS[dir];
+      const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+
+      if (head.x < 0 || head.x >= GRID || head.y < 0 || head.y >= GRID) {
+        gameOver();
+        return;
+      }
+
+      const ate = head.x === food.x && head.y === food.y;
+      const body = ate ? snake : snake.slice(0, -1);
+      if (body.some((s) => s.x === head.x && s.y === head.y)) {
+        gameOver();
+        return;
+      }
+
+      snake.unshift(head);
+      if (!ate) {
+        snake.pop();
+      } else {
+        score += 1;
+        scoreEl.textContent = String(score);
+        if (score > best) {
+          best = score;
+          bestEl.textContent = String(best);
+        }
+        placeFood();
+      }
+    }
+
+    function gameOver() {
+      setMode("over");
+      draw();
+    }
+
+    function startLoop() {
+      if (rafId !== null) return;
+      lastTime = performance.now();
+      accumulator = 0;
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function stopLoop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function tick(now) {
+      if (!root.isConnected || mode !== "running") {
+        rafId = null;
+        return;
+      }
+      accumulator += now - lastTime;
+      lastTime = now;
+
+      let delay = currentDelay();
+      while (accumulator >= delay && mode === "running") {
+        accumulator -= delay;
+        step();
+        delay = currentDelay();
+      }
+
+      if (mode === "running") {
+        draw();
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function draw() {
+      ctx.fillStyle = "#0b0e14";
+      ctx.fillRect(0, 0, SIZE, SIZE);
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+      ctx.lineWidth = 1;
+      for (let i = 1; i < GRID; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * CELL, 0);
+        ctx.lineTo(i * CELL, SIZE);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, i * CELL);
+        ctx.lineTo(SIZE, i * CELL);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#e05f5f";
+      ctx.beginPath();
+      ctx.arc(
+        food.x * CELL + CELL / 2,
+        food.y * CELL + CELL / 2,
+        CELL * 0.35,
+        0,
+        Math.PI * 2,
+      );
+      ctx.fill();
+
+      for (let i = 0; i < snake.length; i++) {
+        const s = snake[i];
+        ctx.fillStyle = i === 0 ? "#8ce99a" : "#51b869";
+        ctx.fillRect(s.x * CELL + 1, s.y * CELL + 1, CELL - 2, CELL - 2);
+      }
+    }
+
+    root.addEventListener("keydown", (e) => {
+      const dirName = KEY_DIRS[e.code];
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (mode === "idle") startGame();
+        else if (mode === "running") setMode("paused");
+        else if (mode === "paused") {
+          setMode("running");
+          startLoop();
+        }
+      } else if (e.code === "Enter") {
+        if (mode === "over") startGame();
+      } else if (dirName) {
+        e.preventDefault();
+        if (mode === "idle") startGame();
+        if (mode === "running") queueDir(dirName);
+      }
+    });
+
+    // Pause only when focus actually leaves the component
+    root.addEventListener("focusout", (e) => {
+      if (mode === "running" && !root.contains(e.relatedTarget)) {
+        setMode("paused");
+      }
+    });
+
+    root.addEventListener("click", (e) => {
+      if (e.target.closest("[data-dir]")) return;
+      root.focus();
+      if (mode === "idle") startGame();
+    });
+
+    root.querySelectorAll("[data-dir]").forEach((btn) => {
+      const apply = () => {
+        const next = btn.dataset.dir;
+        if (mode === "idle") startGame();
+        if (mode === "running") queueDir(next);
+      };
+      btn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        apply();
+      });
+      btn.addEventListener("click", apply);
+    });
+
+    function startGame() {
+      reset();
+      setMode("running");
+      startLoop();
+    }
+
+    reset();
+    setMode("idle");
+  }
+</script>

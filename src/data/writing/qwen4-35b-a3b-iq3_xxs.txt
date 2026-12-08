@@ -1,0 +1,64 @@
+1. Texto corregido
+
+ Hola Rubén:
+
+ Te escribo para contarte cómo fue el cierre del proyecto de la tienda online, porque creo que deberíamos hacer balance
+ antes de que se nos olvide. Teníamos que entregárselo al cliente el martes 13 de octubre, pero al final no lo
+ entregamos hasta el lunes 19. La causa principal fue que la pasarela de pago falló en las pruebas finales y hubo que
+ rehacer casi todo el flujo de compra. Yo ya le avisé a Marcos hace semanas, pero no me hizo caso; le dije que había
+ que probarla antes y él pensaba que no hacía falta.
+
+ Además, el presupuesto inicial era de 12.500 € y al final nos pasamos un 8 %, sobretodo por las horas extra del equipo
+ de desarrollo. Me alegro de que el cliente se haya mostrado comprensivo, aunque sé que no habrá una segunda
+ oportunidad si volvemos a fallar. Si no mejoramos la planificación, tendremos los mismos problemas el próximo
+ trimestre.
+
+ Por último, quiero proponerte una reunión con todo el equipo, a ser posible la semana que viene, para hablar acerca de
+ cómo evitar que esto se repita. Hay que decidir qué herramientas usamos y quién se encarga de cada tarea, sobretodo en
+ las fases finales. Ya me dirás qué día te viene mejor.
+
+ Un abrazo,
+ Elena
+
+ 2. Versión formal
+
+ Estimados miembros de la dirección:
+
+ Me dirijo a ustedes para informarles sobre el cierre del proyecto de la tienda online y proponer la realización de un
+ balance del mismo antes de que se pierda la información relevante.
+
+ La fecha de entrega al cliente estaba prevista para el martes 13 de octubre, si bien la entrega final se produjo el
+ lunes 19. La causa principal de esta demora fue que la pasarela de pago falló en las pruebas finales, lo que obligó a
+ rehacer casi la totalidad del flujo de compra. Cabe señalar que se había advertido de la necesidad de probar dicha
+ pasarela con antelación, aunque no se atendieron las indicaciones en su momento.
+
+ Asimismo, el presupuesto inicial era de 12.500 € y el coste final superó dicha cifra en un 8 %, principalmente por las
+ horas extra del equipo de desarrollo. Agradecemos la comprensión mostrada por el cliente; no obstante, somos
+ conscientes de que no se nos concederá una segunda oportunidad en caso de nuevos incumplimientos, por lo que
+ consideramos imprescindible mejorar la planificación para no repetir estas situaciones el próximo trimestre.
+
+ Por último, propongo la celebración de una reunión con todo el equipo, preferentemente la semana que viene, para
+ analizar cómo evitar que esta situación se repita. En dicha reunión sería necesario decidir las herramientas que
+ utilizaremos y asignar las responsabilidades de cada tarea, especialmente en las fases finales.
+
+ Quedo a su disposición para cualquier aclaración.
+
+ Atentamente,
+ Elena
+
+ 3. Resumen
+
+ 1. El proyecto de la tienda online se entregó el lunes 19, una semana después de la fecha prevista.
+ 2. La pasarela de pago falló en las pruebas finales y hubo que rehacer casi todo el flujo de compra.
+ 3. El coste superó un 8 % los 12.500 € iniciales; Elena propone una reunión la semana que viene.
+
+ 4. Preguntas sobre el texto
+
+ a) Del martes 13 al lunes 19 pasaron 6 días naturales (19 − 13 = 6). De ellos, los días laborables transcurridos son 5
+ (miércoles 14, jueves 15, viernes 16, sábado 17 y domingo 18 no computa; es decir, del 14 al 18 hay 5 días, de los
+ cuales el sábado y el domingo no son laborables: miércoles, jueves y viernes = 3 laborables estrictamente "entre ambas
+ fechas"; contando la jornada completa de lunes 13 a lunes 19, los laborables del periodo son 6: 13, 14, 15, 16, 19).
+ Respuesta más habitual: 6 días naturales y 5 días laborables descontando el día de inicio.
+
+ b) Coste final ≈ 13.500 €.
+ Operación: 12.500 € × 1,08 = 13.500 € (12.500 + 1.000, donde 1.000 € es el 8 % de 12.500).

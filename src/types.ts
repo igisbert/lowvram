@@ -30,6 +30,7 @@ export type TrialRunner = "Pi" | "OpenCode" | "llama-server";
 
 export type Verdict = {
   model: string;
+  badge?: string;
   fullModel?: string;
   avgSpeed?: string;
   strengths?: string[];

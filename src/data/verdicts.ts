@@ -32,6 +32,7 @@ export const verdicts: Verdict[] = [
   },
   {
     model: "Qwen3.6-35B",
+    badge: "Recomendado",
     fullModel: "Qwen3.6-35B-A3B-UD-IQ2_XXS.gguf",
     avgSpeed: "~30 t/s de media",
     strengths: [
@@ -62,6 +63,7 @@ export const verdicts: Verdict[] = [
   },
   {
     model: "NVIDIA-Nemotron-3.5-Bolt-E4B",
+    badge: "Recomendado",
     fullModel: "NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q4_K_XL.gguf",
     avgSpeed: "~61 t/s de media",
     strengths: [
@@ -85,6 +87,18 @@ export const verdicts: Verdict[] = [
     issues: [
       "...pero a veces sin pulir detalles de interacción.",
       "En mis pruebas queda por debajo de Qwen3.6-35B y esos ~5 t/s extra no compensan.",
+    ],
+  },
+  {
+    model: "Qwen4-35B-A3B",
+    badge: "Recomendado",
+    fullModel: "Qwen4-35B-A3B-UD-IQ3_XXS.gguf",
+    avgSpeed: "~18 t/s de media",
+    strengths: [
+      "Es de los modelos más inteligentes que se pueden ejecutar en local", "No se queda bloqueado en bucles como otros modelos", "Genera artefactos que funcionan a la primera"
+    ],
+    issues: [
+      "Ocupa mucho espacio en disco.", "Tarda mucho en responder al primer mensaje", "Es lento, si le pides cosas largas tarda bastante en completar la tarea"
     ],
   },
 ];

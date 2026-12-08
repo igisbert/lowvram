@@ -12,9 +12,14 @@ const { verdict } = Astro.props;
 <article class="card">
   <div class="head">
     <h3>{verdict.model}</h3>
-    {verdict.avgSpeed && <span class="mono avg">{verdict.avgSpeed}</span>}
+    {verdict.badge && <span class="mono badge">{verdict.badge}</span>}
   </div>
-  {verdict.fullModel && <p class="mono full">{verdict.fullModel}</p>}
+  {(verdict.fullModel || verdict.avgSpeed) && (
+    <p class="mono full">
+      {verdict.fullModel && <span>{verdict.fullModel}</span>}
+      {verdict.avgSpeed && <span class="avg">{verdict.avgSpeed}</span>}
+    </p>
+  )}
   {verdict.note && <p class="note">{verdict.note}</p>}
   {(verdict.strengths || verdict.issues) && (
     <div class="cols">
@@ -55,27 +60,48 @@ const { verdict } = Astro.props;
 
   .head {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
+    justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--space-sm) var(--space-md);
-    margin: 0 0 var(--space-xs);
+    margin: 0 0 var(--space-lg);
 
     h3 {
       margin: 0;
     }
   }
 
-  .avg {
+  .badge {
     font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-pill);
+    padding: var(--space-xs) var(--space-md);
+    white-space: nowrap;
     margin-left: auto;
   }
 
   .full {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-md);
     font-size: 0.75rem;
     color: var(--mute);
     margin: 0 0 var(--space-lg);
     overflow-wrap: anywhere;
+  }
+
+  .full > span:first-child {
+    min-width: 0;
+  }
+
+  .avg {
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .note {

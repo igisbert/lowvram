@@ -1,0 +1,429 @@
+---
+const tracks = [
+  { title: 'Free To Use 1', src: 'https://upload.wikimedia.org/wikipedia/commons/b/b6/Monplaisir_-_01_-_Free_To_Use_1.ogg' },
+  { title: 'Free To Use 2', src: 'https://upload.wikimedia.org/wikipedia/commons/8/84/Monplaisir_-_02_-_Free_To_Use_2.ogg' },
+  { title: 'Free To Use 5', src: 'https://upload.wikimedia.org/wikipedia/commons/9/9c/Monplaisir_-_05_-_Free_To_Use_5.ogg' },
+];
+---
+
+<section class="qwen4-music-player" aria-label="Music player">
+  <audio class="mp-audio" preload="metadata"></audio>
+
+  <p class="mp-error" role="alert" hidden></p>
+
+  <p class="mp-title" aria-live="polite"></p>
+
+  <div class="mp-progress-row">
+    <span class="mp-time mp-current">0:00</span>
+    <input
+      type="range"
+      class="mp-progress"
+      aria-label="Progress"
+      min="0"
+      max="1000"
+      step="1"
+      value="0"
+    />
+    <span class="mp-time mp-duration">0:00</span>
+  </div>
+
+  <div class="mp-controls">
+    <button type="button" class="mp-btn" data-mp-prev aria-label="Previous track">
+      Previous
+    </button>
+    <button type="button" class="mp-btn mp-btn-play" data-mp-play aria-label="Play">
+      Play
+    </button>
+    <button type="button" class="mp-btn" data-mp-next aria-label="Next track">
+      Next
+    </button>
+  </div>
+
+  <div class="mp-volume-row">
+    <input
+      type="range"
+      class="mp-volume"
+      aria-label="Volume"
+      min="0"
+      max="1"
+      step="0.01"
+      value="0.8"
+    />
+  </div>
+
+  <ul class="mp-tracklist">
+    {
+      tracks.map((track, i) => (
+        <li>
+          <button type="button" class="mp-track" data-mp-index={i}>
+            <span class="mp-track-number">{i + 1}</span>
+            <span class="mp-track-name">{track.title}</span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .qwen4-music-player {
+    --mp-bg: #14161b;
+    --mp-surface: #1d2028;
+    --mp-surface-hover: #262a35;
+    --mp-text: #e8eaf0;
+    --mp-text-muted: #9aa0ae;
+    --mp-accent: #7c9cff;
+    --mp-accent-soft: rgba(124, 156, 255, 0.25);
+    --mp-error: #ff8f8f;
+
+    color-scheme: dark;
+    box-sizing: border-box;
+    width: min(100%, 26rem);
+    margin: 0 auto;
+    padding: 1.25rem;
+    background: var(--mp-bg);
+    color: var(--mp-text);
+    font-family: inherit;
+    line-height: 1.4;
+    border: 1px solid #2a2e3a;
+    border-radius: 14px;
+
+    * {
+      box-sizing: inherit;
+    }
+
+    .mp-error {
+      margin: 0 0 0.75rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+      color: var(--mp-error);
+      background: rgba(255, 143, 143, 0.1);
+      border: 1px solid rgba(255, 143, 143, 0.35);
+      border-radius: 8px;
+    }
+
+    .mp-title {
+      margin: 0 0 1rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .mp-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .mp-time {
+      min-width: 2.75rem;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--mp-text-muted);
+    }
+
+    .mp-duration {
+      text-align: right;
+    }
+
+    .mp-progress,
+    .mp-volume {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      min-height: 44px;
+      background: transparent;
+      cursor: pointer;
+
+      &::-webkit-slider-runnable-track {
+        height: 6px;
+        background: var(--mp-surface-hover);
+        border-radius: 3px;
+      }
+
+      &::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        margin-top: -6px;
+        background: var(--mp-accent);
+        border: none;
+        border-radius: 50%;
+      }
+
+      &::-moz-range-track {
+        height: 6px;
+        background: var(--mp-surface-hover);
+        border-radius: 3px;
+      }
+
+      &::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        background: var(--mp-accent);
+        border: none;
+        border-radius: 50%;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--mp-accent);
+        outline-offset: 4px;
+        border-radius: 6px;
+      }
+    }
+
+    .mp-volume {
+      width: 100%;
+      max-width: 12rem;
+    }
+
+    .mp-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 0.5rem 0;
+    }
+
+    .mp-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 1rem;
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--mp-text);
+      background: var(--mp-surface);
+      border: 1px solid #2a2e3a;
+      border-radius: 10px;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--mp-surface-hover);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--mp-accent);
+        outline-offset: 3px;
+      }
+    }
+
+    .mp-btn-play {
+      min-width: 6rem;
+      font-weight: 600;
+      color: #10131a;
+      background: var(--mp-accent);
+      border-color: var(--mp-accent);
+
+      &:hover {
+        background: #93adff;
+      }
+    }
+
+    .mp-volume-row {
+      display: flex;
+      justify-content: center;
+    }
+
+    .mp-tracklist {
+      list-style: none;
+      margin: 0.75rem 0 0;
+      padding: 0;
+      border-top: 1px solid #2a2e3a;
+
+      li {
+        margin: 0;
+      }
+    }
+
+    .mp-track {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      font: inherit;
+      font-size: 0.9rem;
+      text-align: left;
+      color: var(--mp-text-muted);
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--mp-surface);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--mp-accent);
+        outline-offset: 2px;
+      }
+
+      &.is-active {
+        color: var(--mp-text);
+        background: var(--mp-accent-soft);
+      }
+    }
+
+    .mp-track-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+    }
+  }
+</style>
+
+<script>
+  const TRACKS = [
+    { title: 'Free To Use 1', src: 'https://upload.wikimedia.org/wikipedia/commons/b/b6/Monplaisir_-_01_-_Free_To_Use_1.ogg' },
+    { title: 'Free To Use 2', src: 'https://upload.wikimedia.org/wikipedia/commons/8/84/Monplaisir_-_02_-_Free_To_Use_2.ogg' },
+    { title: 'Free To Use 5', src: 'https://upload.wikimedia.org/wikipedia/commons/9/9c/Monplaisir_-_05_-_Free_To_Use_5.ogg' },
+  ];
+
+  const formatTime = (seconds: number) => {
+    if (!Number.isFinite(seconds)) return '0:00';
+    const total = Math.floor(seconds);
+    const m = Math.floor(total / 60);
+    const s = String(total % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  };
+
+  // Initialize every instance independently; all queries stay inside the root.
+  document.querySelectorAll('.qwen4-music-player').forEach((root) => {
+    const audio = root.querySelector<HTMLAudioElement>('.mp-audio');
+    const errorEl = root.querySelector('.mp-error');
+    const titleEl = root.querySelector('.mp-title');
+    const prevBtn = root.querySelector('[data-mp-prev]');
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-mp-play]');
+    const nextBtn = root.querySelector('[data-mp-next]');
+    const progress = root.querySelector<HTMLInputElement>('.mp-progress');
+    const currentEl = root.querySelector('.mp-current');
+    const durationEl = root.querySelector('.mp-duration');
+    const volume = root.querySelector<HTMLInputElement>('.mp-volume');
+    const trackButtons = root.querySelectorAll<HTMLButtonElement>('.mp-track');
+
+    if (!audio || !errorEl || !titleEl || !prevBtn || !playBtn || !nextBtn || !progress || !currentEl || !durationEl || !volume) {
+      return;
+    }
+
+    let index = 0;
+    let isSeeking = false;
+
+    const showError = (message: string) => {
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+    };
+
+    const hideError = () => {
+      errorEl.hidden = true;
+      errorEl.textContent = '';
+    };
+
+    const selectTrack = (next: number, autoplay = true) => {
+      index = (next + TRACKS.length) % TRACKS.length;
+      audio.src = TRACKS[index].src;
+      titleEl.textContent = TRACKS[index].title;
+      hideError();
+
+      trackButtons.forEach((btn, i) => {
+        const active = i === index;
+        btn.classList.toggle('is-active', active);
+        if (active) {
+          btn.setAttribute('aria-current', 'true');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+
+      if (autoplay) {
+        audio.play().catch(() => {});
+      }
+    };
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => selectTrack(index - 1));
+    nextBtn.addEventListener('click', () => selectTrack(index + 1));
+
+    trackButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.mpIndex);
+        if (!Number.isNaN(i)) selectTrack(i);
+      });
+    });
+
+    playBtn.addEventListener('click', () => {
+      playBtn.textContent = audio.paused ? 'Play' : 'Pause';
+    });
+
+    audio.addEventListener('play', () => {
+      playBtn.textContent = 'Pause';
+      playBtn.setAttribute('aria-label', 'Pause');
+    });
+
+    audio.addEventListener('pause', () => {
+      playBtn.textContent = 'Play';
+      playBtn.setAttribute('aria-label', 'Play');
+    });
+
+    audio.addEventListener('ended', () => {
+      selectTrack(index + 1);
+    });
+
+    audio.addEventListener('error', () => {
+      showError(`Playback error on "${TRACKS[index].title}". Skipping is available with Next.`);
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      durationEl.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      currentEl.textContent = formatTime(audio.currentTime);
+      if (!isSeeking && audio.duration > 0) {
+        progress.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+      }
+    });
+
+    // Progress changes only on click/tap/keyboard, never on hover.
+    progress.addEventListener('pointerdown', () => {
+      isSeeking = true;
+    });
+
+    const finishSeek = () => {
+      isSeeking = false;
+    };
+    progress.addEventListener('pointerup', finishSeek);
+    progress.addEventListener('pointercancel', finishSeek);
+
+    progress.addEventListener('input', () => {
+      if (audio.duration > 0) {
+        audio.currentTime = (Number(progress.value) / 1000) * audio.duration;
+        currentEl.textContent = formatTime(audio.currentTime);
+      }
+    });
+
+    volume.addEventListener('input', () => {
+      audio.volume = Number(volume.value);
+    });
+
+    // Initial state
+    audio.volume = Number(volume.value);
+    selectTrack(0, false);
+  });
+</script>

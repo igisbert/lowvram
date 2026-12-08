@@ -1,0 +1,379 @@
+---
+// --- Calculator.astro ---
+// Gestión de casos límite:
+// - Expresión incompleta al pulsar igual (5+=): se ignora, no se modifica nada.
+// - Operadores consecutivos (5++3, 5+-3): el nuevo operador reemplaza al anterior,
+//   de modo que 5++3 = 8 y 5+-3 = 2 (no se admiten operadores unarios).
+// - Punto decimal suelto: si no hay número en curso (p. ej. tras un operador),
+//   el punto crea "0.".
+// - Segundo punto en un mismo número (1.2.3): se ignora.
+// - Continuar tras un resultado (2+3= y luego +4): un operador continúa desde el
+//   resultado; un dígito inicia una expresión nueva.
+// - División entre cero: se muestra un error; cualquier tecla lo borra y reinicia.
+// - Coma flotante: los números se tratan como racionales exactos (BigInt
+//   numerador/denominador), así 0.1+0.2 da exactamente 3/10 → "0.3".
+---
+
+<div class="calc" tabindex="0" role="group" aria-label="Calculadora">
+  <output class="calc__screen" aria-live="polite">
+    <span class="calc__history"></span>
+    <span class="calc__display">0</span>
+  </output>
+
+  <div class="calc__keys">
+    <button type="button" class="calc__key calc__key--fn" data-key="clear" aria-label="Limpiar todo">AC</button>
+    <button type="button" class="calc__key calc__key--fn" data-key="back" aria-label="Borrar último dígito">⌫</button>
+    <button type="button" class="calc__key calc__key--op" data-key="/" aria-label="Dividir">÷</button>
+    <button type="button" class="calc__key calc__key--op" data-key="*" aria-label="Multiplicar">×</button>
+
+    <button type="button" class="calc__key" data-key="7" aria-label="Siete">7</button>
+    <button type="button" class="calc__key" data-key="8" aria-label="Ocho">8</button>
+    <button type="button" class="calc__key" data-key="9" aria-label="Nueve">9</button>
+    <button type="button" class="calc__key calc__key--op" data-key="-" aria-label="Restar">−</button>
+
+    <button type="button" class="calc__key" data-key="4" aria-label="Cuatro">4</button>
+    <button type="button" class="calc__key" data-key="5" aria-label="Cinco">5</button>
+    <button type="button" class="calc__key" data-key="6" aria-label="Seis">6</button>
+    <button type="button" class="calc__key calc__key--op" data-key="+" aria-label="Sumar">+</button>
+
+    <button type="button" class="calc__key" data-key="1" aria-label="Uno">1</button>
+    <button type="button" class="calc__key" data-key="2" aria-label="Dos">2</button>
+    <button type="button" class="calc__key" data-key="3" aria-label="Tres">3</button>
+    <button type="button" class="calc__key calc__key--eq" data-key="=" aria-label="Calcular resultado">=</button>
+
+    <button type="button" class="calc__key calc__key--wide" data-key="0" aria-label="Cero">0</button>
+    <button type="button" class="calc__key" data-key="." aria-label="Coma decimal">.</button>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const root = document.currentScript.closest('.calc');
+      const displayEl = root.querySelector('.calc__display');
+      const historyEl = root.querySelector('.calc__history');
+
+      // --- Exact rational arithmetic (BigInt) ---
+      const gcd = (a, b) => (b === 0n ? a : gcd(b, a % b));
+      const reduce = (n, d) => {
+        const g = gcd(n < 0n ? -n : n, d) || 1n;
+        return { n: n / g, d: d / g };
+      };
+      const fromString = (s) => {
+        const neg = s.startsWith('-');
+        const [int, frac = ''] = s.slice(neg ? 1 : 0).split('.');
+        const n = BigInt((int || '0') + frac);
+        const d = 10n ** BigInt(frac.length);
+        return reduce(neg ? -n : n, d);
+      };
+      const add = (a, b) => reduce(a.n * b.d + b.n * a.d, a.d * b.d);
+      const sub = (a, b) => reduce(a.n * b.d - b.n * a.d, a.d * b.d);
+      const mul = (a, b) => reduce(a.n * b.n, a.d * b.d);
+      const div = (a, b) => {
+        if (b.n === 0n) throw new Error('div0');
+        return reduce(a.n * b.d, a.d * b.n);
+      };
+      // Renders a rational as decimal text, trimming trailing zeros
+      const format = ({ n, d }) => {
+        if (d === 1n) return n.toString();
+        const sign = n < 0n ? '-' : '';
+        const num = n < 0n ? -n : n;
+        const int = num / d;
+        let rem = num % d;
+        let frac = '';
+        while (rem !== 0n && frac.length < 15) {
+          rem *= 10n;
+          frac += (rem / d).toString();
+          rem %= d;
+        }
+        frac = frac.replace(/0+$/, '');
+        return sign + int.toString() + (frac ? '.' + frac : '');
+      };
+
+      // --- Expression state ---
+      const SYM = { '+': '+', '-': '-', '*': '×', '/': '÷' };
+      const PREC = { '+': 1, '-': 1, '*': 2, '/': 2 };
+      let tokens = [];    // { t: 'n', v: '12.5' } | { t: 'o', v: '*' }
+      let result = null;  // result string after '=', or null
+      let lastExpr = '';
+      let error = false;
+
+      const exprText = () =>
+        tokens.map((tk) => (tk.t === 'n' ? tk.v : SYM[tk.v])).join('');
+
+      const render = () => {
+        root.classList.toggle('calc--error', error);
+        displayEl.textContent = error
+          ? 'Error'
+          : result !== null
+            ? result
+            : tokens.length
+              ? exprText()
+              : '0';
+        historyEl.textContent = error ? 'División entre cero' : lastExpr;
+      };
+
+      // --- Evaluation (shunting-yard, respects operator precedence) ---
+      const apply = (out, op) => {
+        const b = out.pop();
+        const a = out.pop();
+        out.push(op === '+' ? add(a, b) : op === '-' ? sub(a, b) : op === '*' ? mul(a, b) : div(a, b));
+      };
+      const evaluate = () => {
+        const out = [];
+        const ops = [];
+        for (const tk of tokens) {
+          if (tk.t === 'n') {
+            out.push(fromString(tk.v));
+            continue;
+          }
+          while (ops.length && PREC[ops.at(-1)] >= PREC[tk.v]) apply(out, ops.pop());
+          ops.push(tk.v);
+        }
+        while (ops.length) apply(out, ops.pop());
+        return out[0];
+      };
+
+      // --- Actions ---
+      const reset = () => {
+        tokens = [];
+        result = null;
+        lastExpr = '';
+        error = false;
+      };
+
+      const inputDigit = (d) => {
+        if (result !== null) reset();
+        const last = tokens.at(-1);
+        if (last && last.t === 'n') {
+          if (last.v === '0') last.v = d; // avoid "05"
+          else last.v += d;
+        } else {
+          tokens.push({ t: 'n', v: d });
+        }
+      };
+
+      const inputDot = () => {
+        if (result !== null) reset();
+        const last = tokens.at(-1);
+        if (!last || last.t === 'o') {
+          tokens.push({ t: 'n', v: '0.' }); // stray dot → "0."
+          return;
+        }
+        if (last.v.includes('.')) return; // second dot ignored
+        last.v += '.';
+      };
+
+      const inputOp = (op) => {
+        if (result !== null) {
+          tokens = [{ t: 'n', v: result }]; // continue from the result
+          result = null;
+          lastExpr = '';
+        }
+        if (!tokens.length) tokens.push({ t: 'n', v: '0' });
+        const last = tokens.at(-1);
+        if (last.t === 'o') {
+          last.v = op; // consecutive operators: replace
+          return;
+        }
+        tokens.push({ t: 'o', v: op });
+      };
+
+      const inputBack = () => {
+        if (result !== null) {
+          reset();
+          return;
+        }
+        const last = tokens.at(-1);
+        if (!last) return;
+        if (last.t === 'o') {
+          tokens.pop();
+          return;
+        }
+        last.v = last.v.slice(0, -1);
+        if (!last.v) tokens.pop();
+      };
+
+      const inputEqual = () => {
+        const last = tokens.at(-1);
+        if (!last || last.t === 'o') return; // incomplete expression: ignore
+        lastExpr = exprText() + ' =';
+        try {
+          result = format(evaluate());
+          tokens = [];
+        } catch {
+          error = true;
+        }
+      };
+
+      const press = (k) => {
+        if (error) {
+          reset(); // any key recovers from the error
+          return;
+        }
+        if (k === 'clear' || k === 'c') return reset();
+        if (k === 'back') return inputBack();
+        if (/^[0-9]$/.test(k)) return inputDigit(k);
+        if (k === '.') return inputDot();
+        if (k in SYM) return inputOp(k);
+        if (k === '=') return inputEqual();
+      };
+
+      // --- Events (scoped to the component root only) ---
+      root.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-key]');
+        if (!btn || !root.contains(btn)) return;
+        press(btn.dataset.key);
+        render();
+        root.focus();
+      });
+
+      root.addEventListener('keydown', (e) => {
+        let k = e.key;
+        if (/^[0-9]$/.test(k)) {
+          // keep as digit
+        } else if (k === ',' || k === '.') {
+          k = '.';
+        } else if (k === 'Enter' || k === '=') {
+          k = '=';
+        } else if (k === 'Backspace') {
+          k = 'back';
+        } else if (k === 'Escape') {
+          k = 'c';
+        } else {
+          return;
+        }
+        e.preventDefault();
+        press(k);
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</div>
+
+<style>
+  .calc {
+    --calc-bg: #14161c;
+    --calc-panel: #1c1f28;
+    --calc-key: #232733;
+    --calc-key-hover: #2c3140;
+    --calc-key-active: #343a4c;
+    --calc-border: #2a2f3c;
+    --calc-text: #e9ebf1;
+    --calc-muted: #8b91a1;
+    --calc-accent: #e8a33d;
+
+    width: min(340px, 100%);
+    margin-inline: auto;
+    padding: 18px;
+    display: grid;
+    gap: 14px;
+    border: 1px solid var(--calc-border);
+    border-radius: 18px;
+    background: var(--calc-bg);
+    color: var(--calc-text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+
+    &:focus-visible {
+      outline: 2px solid var(--calc-accent);
+      outline-offset: 3px;
+    }
+
+    &.calc--error .calc__display {
+      color: #e2694f;
+    }
+
+    .calc__screen {
+      display: grid;
+      gap: 4px;
+      padding: 10px 8px 6px;
+      text-align: right;
+      background: var(--calc-panel);
+      border-radius: 12px;
+    }
+
+    .calc__history {
+      min-height: 1.1rem;
+      font-size: 0.85rem;
+      color: var(--calc-muted);
+      overflow-wrap: anywhere;
+
+      .calc--error & {
+        color: #e2694f;
+      }
+    }
+
+    .calc__display {
+      font-size: clamp(2rem, 9vw, 2.6rem);
+      font-weight: 600;
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+    }
+
+    .calc__keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .calc__key {
+      min-height: 56px;
+      min-width: 44px;
+      padding: 0;
+      border: 1px solid var(--calc-border);
+      border-radius: 12px;
+      background: var(--calc-key);
+      color: var(--calc-text);
+      font: inherit;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.05s ease;
+
+      &:hover {
+        background: var(--calc-key-hover);
+      }
+
+      &:active {
+        background: var(--calc-key-active);
+        transform: scale(0.97);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--calc-accent);
+        outline-offset: 2px;
+      }
+
+      &--fn {
+        color: var(--calc-muted);
+        background: #1f2330;
+      }
+
+      &--op {
+        color: var(--calc-accent);
+        font-weight: 600;
+      }
+
+      &--eq {
+        background: var(--calc-accent);
+        color: #14161c;
+        font-weight: 700;
+        font-size: 1.5rem;
+        border-color: var(--calc-accent);
+
+        &:hover {
+          background: #f2b455;
+        }
+
+        &:active {
+          background: #d9962f;
+        }
+      }
+
+      &--wide {
+        grid-column: span 2;
+      }
+    }
+  }
+</style>
